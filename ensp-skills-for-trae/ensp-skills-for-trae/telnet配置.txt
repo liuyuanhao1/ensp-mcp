@@ -1,0 +1,29 @@
+system-view
+sysname xxx
+
+# 1. 开启 Telnet 服务
+telnet server enable
+
+
+# 3. 配置 VTY 界面允许 Telnet 接入
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound telnet
+quit
+
+# 4. 创建本地管理账户
+aaa
+ local-user admin password cipher admin@123
+ local-user admin service-type telnet
+ local-user admin privilege level 15
+quit
+
+# 2. 配置管理接口 IP（假设连接 Cloud 的是 G0/0/0）
+interface GigabitEthernet 0/0/0
+ undo shutdown
+ ip address 192.168.56.20 24
+quit
+
+
+
+请帮我利用文档中的脚本mcp根据，帮我编辑ensp中端口号为2000的路由设备配置，我的python环境在conda里面
